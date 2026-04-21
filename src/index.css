@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-gaegu: "Gaegu", cursive;
+  
+  --color-forest-green: #4e6e5d;
+  --color-soft-wood: #d7ccc8;
+  --color-warm-paper: #f9f7f2;
+  --color-point-orange: #e67e22;
+  --color-bg-forest: #e8edea;
+}
+
+body {
+  font-family: var(--font-gaegu);
+  background: radial-gradient(circle at center, var(--color-warm-paper) 0%, var(--color-bg-forest) 100%);
+  color: #444;
+  overflow-x: hidden;
+}
+
+/* Paper Grain Texture */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+  z-index: 1000;
+}
+
+@layer utilities {
+  .card {
+    @apply bg-white rounded-2xl p-5 mb-5 shadow-sm relative overflow-hidden;
+    /* Sketchbook border */
+    border: 2px solid #4e6e5d33;
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  }
+  
+  .pencil-shadow {
+    box-shadow: 10px 10px 20px rgba(78, 110, 93, 0.08);
+  }
+
+  .floating {
+    animation: floating 3s ease-in-out infinite;
+  }
+}
+
+@keyframes floating {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.btn-pencil {
+  border-radius: 255px 25px 225px 25px/25px 225px 25px 255px;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-pencil:active {
+  transform: scale(0.95) rotate(-1deg);
+}
